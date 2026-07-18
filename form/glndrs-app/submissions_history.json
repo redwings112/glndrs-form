@@ -1,0 +1,27 @@
+[
+  {
+    "fullName": "john doe",
+    "role": "frontend",
+    "submittedAt": "2026-07-18T17:51:27.147Z"
+  },
+  {
+    "fullName": "jon doe",
+    "role": "frontend",
+    "submittedAt": "2026-07-18T17:54:17.355Z"
+  },
+  {
+    "fullName": "jon doe",
+    "email": "sooyongk3@gmail.com",
+    "phone": "07042754988",
+    "portfolioUrl": "https://torre.ai/newtechnic?r=OPsdssBp",
+    "githubUrl": "https://torre.ai/newtechnic?r=OPsdssBp",
+    "role": "frontend",
+    "experienceLevel": "junior",
+    "technicalStack": "React, nextjs, css, firebase, javascript, typescript",
+    "smartContractExperience": "",
+    "videoPortfolioUrl": "",
+    "socialHandlesManaged": "",
+    "whyJoin": "mine",
+    "submittedAt": "2026-07-18T18:05:53.588Z"
+  }
+]
