@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import emailjs from '@emailjs/browser';
-import './Form.css';
+import './App.css';
 
 const STORAGE_KEY = 'glndrs_application_form';
 const HISTORY_KEY = 'glndrs_submission_history';
