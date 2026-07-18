@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import emailjs from '@emailjs/browser';
-import './App.css';
+import './Form.css';
 
 const STORAGE_KEY = 'glndrs_application_form';
 const HISTORY_KEY = 'glndrs_submission_history';
@@ -82,7 +82,7 @@ function App() {
       });
   };
 
-  // Fixed: Tracks and preserves the full applicant profile payload
+  // Fixed: Spreads the complete form state object to capture all data inputs
   const finalizeSubmission = (timestamp) => {
     const existingHistory = JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
     
@@ -104,7 +104,35 @@ function App() {
     setCurrentStep(1);
   };
 
-  // Direct Terminal Data Exporter bridge
+  // Instant local browser JSON compiler download
+  const downloadJsonLocally = () => {
+    const data = localStorage.getItem(HISTORY_KEY);
+    if (!data) {
+      alert("No application history records available to export.");
+      return;
+    }
+
+    try {
+      const cleanData = JSON.parse(data);
+      const jsonString = JSON.stringify(cleanData, null, 2);
+      const blob = new Blob([jsonString], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      
+      const downloadLink = document.createElement('a');
+      downloadLink.href = url;
+      downloadLink.download = 'submissions_history.json';
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      
+      document.body.removeChild(downloadLink);
+      URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("Export failure:", error);
+      alert("Failed to compile history data file.");
+    }
+  };
+
+  // Direct Node server pipeline terminal backup bridge
   const sendDataToTerminal = async () => {
     const data = localStorage.getItem(HISTORY_KEY);
     if (!data) {
@@ -123,7 +151,7 @@ function App() {
       }
     } catch (error) {
       console.error(error);
-      alert("❌ Connection failed. Make sure 'node dump.js' is running in your terminal window first!");
+      alert("❌ Connection failed. Make sure 'node dump.js' server is running in your terminal window first!");
     }
   };
 
@@ -146,7 +174,8 @@ function App() {
 
         {/* Multi-Step Flow Progress Bar */}
         <div className="mb-8 flex justify-between items-center relative">
-          <div className="absolute left-0 top-1/2 w-full h-0.5 bg-gray-200 -z-10 transform"></div>
+          {/* Fixed: Replaced top-1/2 utility with compilation-safe standard CSS hook */}
+          <div className="absolute left-0 progress-line-center w-full h-0.5 bg-gray-200 -z-10 transform"></div>
           {[1, 2, 3].map((step) => (
             <div
               key={step}
@@ -356,13 +385,24 @@ function App() {
         <div className="flex justify-between items-center mb-4">
           <h3 className="text-lg font-bold text-gray-800">Local Submission Records</h3>
           <div className="space-x-4">
+            
+            {/* Added: Clean action controllers block */}
+            <button 
+              type="button"
+              onClick={downloadJsonLocally}
+              className="text-xs text-emerald-600 hover:text-emerald-800 font-bold"
+            >
+              Download JSON
+            </button>
+            
             <button 
               type="button"
               onClick={sendDataToTerminal}
               className="text-xs text-purple-600 hover:text-purple-800 font-bold"
             >
-              Dump to File
+              Dump to Terminal
             </button>
+            
             {history.length > 0 && (
               <button 
                 type="button"
